@@ -1,0 +1,24 @@
+[package]
+name = "eval-agg"
+version = "0.1.0"
+edition = "2021"
+description = "Partition-independent, exactly-mergeable evaluator metric aggregation"
+license = "MIT OR Apache-2.0"
+
+[lib]
+name = "eval_agg"
+path = "src/lib.rs"
+
+[[bin]]
+name = "eval-agg"
+path = "src/bin/eval-agg.rs"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+
+[profile.bench]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
